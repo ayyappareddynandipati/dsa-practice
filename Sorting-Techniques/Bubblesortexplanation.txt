@@ -1,0 +1,109 @@
+arr = {64, 34, 25, 12, 22, 11, 90};
+   
+
+  Breakdown of Iterations:
+
+    First pass (i = 0) :
+- The outer loop begins at  i = 0 , and the inner loop compares adjacent elements and swaps them if necessary. This pass will bubble the largest element (90) to the end.
+
+ Inner loop: 
+
+-  j = 0 : Compare  arr[0] = 64  and  arr[1] = 34 . Since  64 > 34 , swap them.  
+  Array after swap:  {34, 64, 25, 12, 22, 11, 90} 
+
+-  j = 1 : Compare  arr[1] = 64  and  arr[2] = 25 . Since  64 > 25 , swap them.  
+  Array after swap:  {34, 25, 64, 12, 22, 11, 90} 
+
+-  j = 2 : Compare  arr[2] = 64  and  arr[3] = 12 . Since  64 > 12 , swap them.  
+  Array after swap:  {34, 25, 12, 64, 22, 11, 90} 
+
+-  j = 3 : Compare  arr[3] = 64  and  arr[4] = 22 . Since  64 > 22 , swap them.  
+  Array after swap:  {34, 25, 12, 22, 64, 11, 90} 
+
+-  j = 4 : Compare  arr[4] = 64  and  arr[5] = 11 . Since  64 > 11 , swap them.  
+  Array after swap:  {34, 25, 12, 22, 11, 64, 90} 
+
+-  j = 5 : Compare  arr[5] = 64  and  arr[6] = 90 . Since  64 < 90 , no swap is made.  
+  Array remains the same:  {34, 25, 12, 22, 11, 64, 90} 
+
+At the end of the first pass, the largest element (90) is moved to the last position, and the array is  {34, 25, 12, 22, 11, 64, 90} .
+
+---
+
+    Second pass (i = 1) :
+- Now the outer loop moves to  i = 1 , and the inner loop compares adjacent elements from index  0  to  n - i - 2 . In this pass, the second largest element (64) should be moved to its correct position.
+
+ Inner loop: 
+
+-  j = 0 : Compare  arr[0] = 34  and  arr[1] = 25 . Since  34 > 25 , swap them.  
+  Array after swap:  {25, 34, 12, 22, 11, 64, 90} 
+
+-  j = 1 : Compare  arr[1] = 34  and  arr[2] = 12 . Since  34 > 12 , swap them.  
+  Array after swap:  {25, 12, 34, 22, 11, 64, 90} 
+
+-  j = 2 : Compare  arr[2] = 34  and  arr[3] = 22 . Since  34 > 22 , swap them.  
+  Array after swap:  {25, 12, 22, 34, 11, 64, 90} 
+
+-  j = 3 : Compare  arr[3] = 34  and  arr[4] = 11 . Since  34 > 11 , swap them.  
+  Array after swap:  {25, 12, 22, 11, 34, 64, 90} 
+
+-  j = 4 : Compare  arr[4] = 34  and  arr[5] = 64 . Since  34 < 64 , no swap is made.  
+  Array remains the same:  {25, 12, 22, 11, 34, 64, 90} 
+
+At the end of the second pass, the second largest element (64) is moved to its correct position, and the array is  {25, 12, 22, 11, 34, 64, 90} .
+
+---
+
+    Third pass (i = 2) :
+- Now the outer loop moves to  i = 2 . This pass will move the next largest element (34) to its correct position.
+
+ Inner loop: 
+
+-  j = 0 : Compare  arr[0] = 25  and  arr[1] = 12 . Since  25 > 12 , swap them.  
+  Array after swap:  {12, 25, 22, 11, 34, 64, 90} 
+
+-  j = 1 : Compare  arr[1] = 25  and  arr[2] = 22 . Since  25 > 22 , swap them.  
+  Array after swap:  {12, 22, 25, 11, 34, 64, 90} 
+
+-  j = 2 : Compare  arr[2] = 25  and  arr[3] = 11 . Since  25 > 11 , swap them.  
+  Array after swap:  {12, 22, 11, 25, 34, 64, 90} 
+
+-  j = 3 : Compare  arr[3] = 25  and  arr[4] = 34 . Since  25 < 34 , no swap is made.  
+  Array remains the same:  {12, 22, 11, 25, 34, 64, 90} 
+
+At the end of the third pass, the third largest element (34) is moved to its correct position, and the array is  {12, 22, 11, 25, 34, 64, 90} .
+
+---
+
+    Fourth pass (i = 3) :
+- Now the outer loop moves to  i = 3 . This pass will move the next largest element (25) to its correct position.
+
+ Inner loop: 
+
+-  j = 0 : Compare  arr[0] = 12  and  arr[1] = 22 . Since  12 < 22 , no swap is made.  
+  Array remains the same:  {12, 22, 11, 25, 34, 64, 90} 
+
+-  j = 1 : Compare  arr[1] = 22  and  arr[2] = 11 . Since  22 > 11 , swap them.  
+  Array after swap:  {12, 11, 22, 25, 34, 64, 90} 
+
+-  j = 2 : Compare  arr[2] = 22  and  arr[3] = 25 . Since  22 < 25 , no swap is made.  
+  Array remains the same:  {12, 11, 22, 25, 34, 64, 90} 
+
+At the end of the fourth pass, the fourth largest element (25) is moved to its correct position, and the array is  {12, 11, 22, 25, 34, 64, 90} .
+
+---
+
+    Fifth pass (i = 4) :
+- Now the outer loop moves to  i = 4 . This pass will move the next largest element (22) to its correct position.
+
+ Inner loop: 
+
+-  j = 0 : Compare  arr[0] = 12  and  arr[1] = 11 . Since  12 > 11 , swap them.  
+  Array after swap:  {11, 12, 22, 25, 34, 64, 90} 
+
+-  j = 1 : Compare  arr[1] = 12  and  arr[2] = 22 . Since  12 < 22 , no swap is made.  
+  Array remains the same:  {11, 12, 22, 25, 34, 64, 90} 
+
+At the end of the fifth pass, the array is  {11, 12, 22, 25, 34, 64, 90} . Now the array is sorted!
+
+---

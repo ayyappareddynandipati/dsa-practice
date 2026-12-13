@@ -1,0 +1,139 @@
+Your code is a Quick Sort algorithm using the first element as the pivot. Here's a breakdown of how the algorithm works along with an explanation of the process and the code.
+
+ Overview:
+
+The Quick Sort algorithm is a divide-and-conquer algorithm that works as follows:
+1. Partition: Select a pivot element from the array. This pivot element divides the array into two subarrays: 
+    - One containing elements smaller than the pivot.
+    - Another containing elements greater than the pivot.
+2. Recursive Sorting: Recursively apply the same partitioning process to the subarrays formed on the left and right of the pivot.
+3. Base Case: The recursion stops when the subarray contains one or zero elements, meaning it is already sorted.
+
+ Code Explanation:
+
+You have two main functions in your code:
+1. quickSort(): This is the recursive function that drives the algorithm.
+2. partition(): This function is responsible for partitioning the array around the pivot.
+
+Let's go over the logic in detail.
+
+ Partition Function:
+
+cpp
+int partition(vector<int>& arr, int low, int high) {
+    int pivot = arr[low];  // Choose the pivot as the first element
+    int i = low;           // i will track the "smaller" element
+    int j = high;          // j will track the "greater" element
+
+    while (i < j) {
+        // Move i to the right as long as the current element is smaller or equal to the pivot
+        while (arr[i] <= pivot && i <= high - 1) {
+            i++;
+        }
+        
+        // Move j to the left as long as the current element is greater than the pivot
+        while (arr[j] > pivot && j >= low + 1) {
+            j--;
+        }
+        
+        // If i < j, swap elements at i and j
+        if (i < j) swap(arr[i], arr[j]);
+    }
+    
+    // Place the pivot element in its correct position (index j)
+    swap(arr[low], arr[j]);
+    return j;  // Return the partition index (index of pivot)
+}
+
+
+Explanation of partition():
+- The pivot is chosen as the first element of the array (arr[low]).
+- i is initialized to low and j to high.
+- The algorithm uses two pointers (i and j) to traverse the array:
+  - i moves to the right as long as elements are smaller than or equal to the pivot.
+  - j moves to the left as long as elements are greater than the pivot.
+- If i and j haven't crossed each other (i < j), the elements at i and j are swapped.
+- Once i and j cross, the pivot element is placed at the correct position in the sorted array by swapping the pivot with arr[j].
+- The function returns j, the position of the pivot, so the subarrays can be recursively sorted.
+
+ QuickSort Function:
+
+cpp
+void quickSort(vector<int>& arr, int low, int high) {
+    if (low < high) {
+        // Partition the array and get the pivot index
+        int pIndex = partition(arr, low, high);
+        
+        // Recursively sort the left subarray
+        quickSort(arr, low, pIndex - 1);
+        
+        // Recursively sort the right subarray
+        quickSort(arr, pIndex + 1, high);
+    }
+}
+
+
+Explanation of quickSort():
+- This is the main recursive function that implements Quick Sort.
+- If low < high, it means there is more than one element to sort. So:
+  1. Partition: The array is partitioned around the pivot, and the index of the pivot (pIndex) is returned.
+  2. Left Subarray: Recursively apply Quick Sort on the left subarray (arr[low] to arr[pIndex - 1]).
+  3. Right Subarray: Recursively apply Quick Sort on the right subarray (arr[pIndex + 1] to arr[high]).
+  
+- The recursion stops when low >= high, meaning that subarrays of size 1 or 0 are reached, which are already sorted.
+
+ Example Walkthrough:
+
+Let's walk through an example with the array {4, 6, 2, 5, 7, 9, 1, 3}:
+
+1. First Call to quickSort(arr, 0, 7):
+    - pivot = arr[0] = 4
+    - Partitioning: The array becomes {3, 2, 1, 4, 7, 9, 6, 5}, and the pivot 4 is at index 3.
+    - Left subarray: {3, 2, 1} (from index 0 to 2).
+    - Right subarray: {7, 9, 6, 5} (from index 4 to 7).
+
+2. Recursive Call on Left Subarray (arr, 0, 2):
+    - pivot = arr[0] = 3
+    - Partitioning: The array becomes {1, 2, 3}, and the pivot 3 is at index 2.
+    - Left subarray: {1, 2} (from index 0 to 1).
+    - Right subarray: {} (empty array).
+
+3. Recursive Call on Left Subarray (arr, 0, 1):
+    - pivot = arr[0] = 1
+    - Partitioning: The array becomes {1, 2}, and the pivot 1 is at index 0.
+    - No more left subarray to sort.
+    - Right subarray: {2} (already sorted).
+
+4. Recursive Call on Right Subarray (arr, 4, 7):
+    - pivot = arr[4] = 7
+    - Partitioning: The array becomes {5, 6, 7, 9}, and the pivot 7 is at index 6.
+    - Left subarray: {5, 6} (from index 4 to 5).
+    - Right subarray: {9} (already sorted).
+
+5. Recursive Call on Left Subarray (arr, 4, 5):
+    - pivot = arr[4] = 5
+    - Partitioning: The array becomes {5, 6}, and the pivot 5 is at index 4.
+    - No more left subarray to sort.
+    - Right subarray: {6} (already sorted).
+
+Now all subarrays are sorted, and the final sorted array is:
+
+
+{1, 2, 3, 4, 5, 6, 7, 9}
+
+
+ Time Complexity:
+
+- Best and Average Case: \(O(n \log n)\), where \(n\) is the number of elements.
+  - The algorithm divides the array into two halves at each step, resulting in a logarithmic number of recursive calls, and each call processes all \(n\) elements.
+  
+- Worst Case: \(O(n^2)\), which occurs when the pivot is the smallest or largest element at every step (i.e., when the array is already sorted or reverse sorted). However, this can be mitigated with techniques like random pivoting.
+
+ Space Complexity:
+- The space complexity is \(O(\log n)\) due to the recursion stack (for the recursive calls), which is the depth of the recursion tree.
+
+ Summary:
+
+- This code implements the Quick Sort algorithm using the first element as the pivot.
+- The array is partitioned into two subarrays, which are recursively sorted.
+- The time complexity in the best and average case is \(O(n \log n)\), and the worst case is \(O(n^2)\).

@@ -1,0 +1,73 @@
+arr={1, 7, 9, 4, 3}
+   
+
+---
+
+   Iteration 1  (i = 1):
+- The key is  7 , and we need to find the correct position for  7  in the sorted part of the array, which is just  {1}  (since it's already sorted by default).
+
+1.  Compare  7  with  arr[0]  (which is  1 ) : 
+   - Since  1 < 7 , no shifting is required. The  key  remains at position  1 .
+
+Array after iteration 1:
+   
+{1, 7, 9, 4, 3}
+   
+
+---
+
+   Iteration 2  (i = 2):
+- The key is  9 , and we need to find the correct position for  9  in the sorted part of the array, which is  {1, 7} .
+
+1.  Compare  9  with  arr[1]  (which is  7 ) : 
+   - Since  7 < 9 , no shifting is required. The  key  remains at position  2 .
+
+Array after iteration 2:
+   
+{1, 7, 9, 4, 3}
+   
+
+---
+
+   Iteration 3  (i = 3):
+- The key is  4 , and we need to find the correct position for  4  in the sorted part of the array, which is  {1, 7, 9} .
+
+1.  Compare  4  with  arr[2]  (which is  9 ) :
+   - Since  9 > 4 , we shift  9  to the right.
+   - Array becomes:  {1, 7, 9, 9, 3} 
+
+2.  Compare  4  with  arr[1]  (which is  7 ) :
+   - Since  7 > 4 , we shift  7  to the right.
+   - Array becomes:  {1, 7, 7, 9, 3} 
+
+3.  Compare  4  with  arr[0]  (which is  1 ) :
+   - Since  1 < 4 , no more shifting is required. We insert  4  at position  1 .
+
+Array after iteration 3:
+   
+{1, 4, 7, 9, 3}
+   
+
+---
+
+   Iteration 4  (i = 4):
+- The key is  3 , and we need to find the correct position for  3  in the sorted part of the array, which is  {1, 4, 7, 9} .
+
+1.  Compare  3  with  arr[3]  (which is  9 ) :
+   - Since  9 > 3 , we shift  9  to the right.
+   - Array becomes:  {1, 4, 7, 9, 9} 
+
+2.  Compare  3  with  arr[2]  (which is  7 ) :
+   - Since  7 > 3 , we shift  7  to the right.
+   - Array becomes:  {1, 4, 7, 7, 9} 
+
+3.  Compare  3  with  arr[1]  (which is  4 ) :
+   - Since  4 > 3 , we shift  4  to the right.
+   - Array becomes:  {1, 4, 4, 7, 9} 
+
+4.  Compare  3  with  arr[0]  (which is  1 ) :
+   - Since  1 < 3 , no more shifting is required. We insert  3  at position  1 .
+
+Array after iteration 4:
+   
+{1, 3, 4, 7, 9}
